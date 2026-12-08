@@ -1,0 +1,36 @@
+{
+  "name": "systematlas",
+  "version": "0.1.0",
+  "description": "Where System Design Becomes Interactive — System Design Simulator and Learning Platform.",
+  "type": "module",
+  "scripts": {
+    "start": "http-server . -p 4173 -c-1",
+    "lint": "eslint src tests",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test tests/smoke.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MeridionLabs/SystemAtlas.git"
+  },
+  "keywords": [
+    "system-design",
+    "simulator",
+    "architecture",
+    "learning-platform",
+    "education"
+  ],
+  "author": "MeridionLabs",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/MeridionLabs/SystemAtlas/issues"
+  },
+  "homepage": "https://meridionlabs.github.io/SystemAtlas/",
+  "devDependencies": {
+    "eslint": "^8.57.1",
+    "http-server": "^14.1.1",
+    "prettier": "^3.4.2"
+  }
+}
+
