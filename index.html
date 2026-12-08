@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SystemAtlas — Where System Design Becomes Interactive</title>
+    <meta
+      name="description"
+      content="SystemAtlas is an open-source System Design Simulator and Learning Platform by MeridionLabs."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-name">SystemAtlas</span>
+          <span class="brand-tagline">Where System Design Becomes Interactive.</span>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#overview">Overview</a>
+          <a href="#labs">Learning Labs</a>
+          <a href="#case-studies">Case Studies</a>
+          <a href="#about">About</a>
+          <button id="theme-toggle" class="btn btn-secondary theme-toggle" type="button">
+            Dark Theme
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="overview" class="hero">
+        <div class="container">
+          <h1 class="hero-title">Where System Design Becomes Interactive.</h1>
+          <p class="hero-description">
+            SystemAtlas is an open-source platform for visually building distributed architectures,
+            simulating request flows, experimenting with failures, and exploring real-world system
+            design case studies.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#labs">Explore Learning Labs</a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/MeridionLabs/SystemAtlas"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Contribute on GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="labs" class="section">
+        <div class="container">
+          <h2 class="section-title">Learning Labs</h2>
+          <p class="section-lead">
+            Interactive labs are being built by the community. Below is the initial placeholder
+            entry from our catalog.
+          </p>
+          <div id="labs-container" class="grid" aria-live="polite">
+            <p class="status-message">Loading learning labs...</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="case-studies" class="section">
+        <div class="container">
+          <h2 class="section-title">Architecture Overview</h2>
+          <p class="section-lead">
+            Planned workflow for interactive simulations and guided case studies:
+          </p>
+          <ol class="flow-list">
+            <li class="flow-step">
+              <span class="flow-step-label">01</span>
+              <div class="flow-step-title">Architecture Components</div>
+              <p class="flow-step-text">
+                Compose clients, load balancers, caches, queues, and databases on a visual canvas.
+              </p>
+            </li>
+            <li class="flow-step">
+              <span class="flow-step-label">02</span>
+              <div class="flow-step-title">Simulation</div>
+              <p class="flow-step-text">
+                Model request traffic, bottlenecks, and failure scenarios across connected nodes.
+              </p>
+            </li>
+            <li class="flow-step">
+              <span class="flow-step-label">03</span>
+              <div class="flow-step-title">Metrics</div>
+              <p class="flow-step-text">
+                Observe latency, throughput, error rates, and saturation as conditions change.
+              </p>
+            </li>
+            <li class="flow-step">
+              <span class="flow-step-label">04</span>
+              <div class="flow-step-title">Learning</div>
+              <p class="flow-step-text">
+                Connect visual behaviour to structured labs and real-world architecture case
+                studies.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <div class="container">
+          <h2 class="section-title">About SystemAtlas</h2>
+          <p class="section-lead">
+            SystemAtlas is maintained by
+            <a href="https://github.com/MeridionLabs" target="_blank" rel="noopener noreferrer"
+              >MeridionLabs</a
+            >. This Phase 1 starter provides the technical foundation for contributors to build the
+            simulation engine, interactive canvas, learning labs, and case studies.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>&copy; 2026 MeridionLabs. Released under the MIT License.</span>
+        <div class="footer-links">
+          <a
+            href="https://github.com/MeridionLabs/SystemAtlas"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub Repository</a
+          >
+          <a href="./CONTRIBUTING.md">CONTRIBUTING.md</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
