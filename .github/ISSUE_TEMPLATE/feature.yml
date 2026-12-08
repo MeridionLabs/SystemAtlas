@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a new feature or enhancement for SystemAtlas
+title: '[Feature]: '
+labels: ['feature', 'needs-triage']
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature summary
+      description: Describe the feature and the problem it solves.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: What does "done" look like for this feature?
+    validations:
+      required: false

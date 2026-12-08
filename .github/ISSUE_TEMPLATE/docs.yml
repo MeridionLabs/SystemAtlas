@@ -1,0 +1,11 @@
+name: Documentation
+description: Suggest improvements to documentation or contributor guides
+title: '[Docs]: '
+labels: ['docs', 'needs-triage']
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: What needs to be updated or added?
+    validations:
+      required: true

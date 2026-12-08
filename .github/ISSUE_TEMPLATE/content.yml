@@ -1,0 +1,22 @@
+name: Content Contribution
+description: Propose a new learning lab, case study, or calculator
+title: '[Content]: '
+labels: ['content', 'needs-triage']
+body:
+  - type: dropdown
+    id: content-type
+    attributes:
+      label: Content type
+      options:
+        - Learning Lab
+        - Case Study
+        - Capacity Calculator
+    validations:
+      required: true
+  - type: textarea
+    id: outline
+    attributes:
+      label: Topic and outline
+      description: Describe the system design concept and key learning objectives.
+    validations:
+      required: true
