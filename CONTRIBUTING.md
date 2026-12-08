@@ -86,4 +86,3 @@ All learning labs, case studies, and diagrams must be original work or properly 
 ## Getting Help
 
 Ask questions in [GitHub Discussions](https://github.com/MeridionLabs/SystemAtlas/discussions) or open an issue if you are blocked.
-

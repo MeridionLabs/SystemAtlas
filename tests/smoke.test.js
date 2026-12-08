@@ -20,4 +20,3 @@ test('catalog.json parses and contains valid lab entries', async () => {
     assert.equal(typeof entry.status, 'string', 'entry.status must be a string');
   }
 });
-

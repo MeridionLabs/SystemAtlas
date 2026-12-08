@@ -24,4 +24,3 @@ Add a corresponding test file in `tests/` using `node:test` and `node:assert/str
 ## 4. Verify Locally
 
 Run `npm run lint`, `npm run format:check`, and `npm test` before opening a Pull Request.
-

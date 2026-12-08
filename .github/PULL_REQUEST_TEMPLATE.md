@@ -20,4 +20,3 @@ Closes #
 - [ ] `npm run format:check` passes
 - [ ] `npm test` passes
 - [ ] Tested locally in a browser
-

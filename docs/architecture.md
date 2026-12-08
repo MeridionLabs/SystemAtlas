@@ -19,4 +19,3 @@ Architecture Components  ──▶  Simulation  ──▶  Metrics  ──▶  L
 - `src/main.js`: Application entry point, theme toggle, and catalog loading.
 - `data/`: Static JSON catalogs and lab metadata.
 - `tests/`: Node.js built-in test runner (`node --test`) smoke and unit tests.
-
