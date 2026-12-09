@@ -4,5 +4,11 @@
     "title": "Rate Limiting",
     "description": "Explore how systems control incoming request rates.",
     "status": "coming-soon"
+  },
+  {
+    "id": "caching-strategies",
+    "title": "Caching Strategies",
+    "description": "Learn how caches improve read performance and reduce database load.",
+    "status": "coming-soon"
   }
 ]
