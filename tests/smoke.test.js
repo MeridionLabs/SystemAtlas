@@ -20,3 +20,15 @@ test('catalog.json parses and contains valid lab entries', async () => {
     assert.equal(typeof entry.status, 'string', 'entry.status must be a string');
   }
 });
+
+test('catalog.json entries have unique ids', async () => {
+  const catalogPath = resolve(process.cwd(), 'data/catalog.json');
+  const raw = await readFile(catalogPath, 'utf8');
+  const catalog = JSON.parse(raw);
+
+  const ids = new Set();
+  for (const entry of catalog) {
+    assert.ok(!ids.has(entry.id), `duplicate catalog id: "${entry.id}"`);
+    ids.add(entry.id);
+  }
+});
