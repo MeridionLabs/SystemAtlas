@@ -24,6 +24,8 @@ The repository currently provides the initial static landing page, design tokens
 
 **Prerequisites:** Node.js 20+ and npm (for development tooling and tests). You can also open `index.html` directly in a browser, though `npm start` is recommended so `fetch('./data/catalog.json')` works without `file://` CORS restrictions.
 
+> **Troubleshooting:** Opening `index.html` directly via `file://` blocks `fetch('./data/catalog.json')` in browsers (local file requests are treated as cross-origin), so the Learning Labs section will not load. Run `npm start` to serve the site locally — the catalog fetch works when the page is served over HTTP.
+
 ```bash
 git clone https://github.com/MeridionLabs/SystemAtlas.git
 cd SystemAtlas
