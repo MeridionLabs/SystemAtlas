@@ -100,6 +100,10 @@ function initThemeToggle() {
       root.getAttribute('data-theme') ||
       (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     toggleButton.textContent = current === 'dark' ? 'Light Theme' : 'Dark Theme';
+    toggleButton.setAttribute(
+      'aria-label',
+      current === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+    );
     toggleButton.setAttribute('aria-pressed', String(current === 'dark'));
   };
 
