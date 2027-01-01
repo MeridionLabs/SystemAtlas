@@ -1,5 +1,6 @@
 :root {
   /* Light theme palette */
+  color-scheme: light;
   --bg-primary: #f8faf9;
   --bg-surface: #ffffff;
   --bg-elevated: #eef3f1;
@@ -41,7 +42,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+    :root:not([data-theme='light']) {
+    color-scheme: dark;
     --bg-primary: #111c1a;
     --bg-surface: #172a27;
     --bg-elevated: #1f3632;
@@ -55,6 +57,7 @@
 }
 
 :root[data-theme='dark'] {
+  color-scheme: dark;
   --bg-primary: #111c1a;
   --bg-surface: #172a27;
   --bg-elevated: #1f3632;
