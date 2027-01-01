@@ -1,4 +1,4 @@
-﻿# Case Studies (`cases/`)
+# Case Studies (`cases/`)
 
 This directory will contain real-world system design case studies (e.g., URL shortener, rate limiter, notification service) with structured explanations and architecture breakdowns.
 

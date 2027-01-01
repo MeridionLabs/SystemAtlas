@@ -1,4 +1,4 @@
-﻿# Case Study: <System Name>
+# Case Study: \<System Name\>
 
 ## Overview
 
