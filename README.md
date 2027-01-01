@@ -39,7 +39,7 @@ Other useful commands:
 npm run lint          # Run ESLint on src/ and tests/
 npm run format        # Format files with Prettier
 npm run format:check  # Check formatting without modifying files
-npm test              # Run Node.js smoke tests
+npm test              # Run Node.js smoke and unit tests
 ```
 
 ## Technology Stack
@@ -61,7 +61,7 @@ SystemAtlas/
 ├── cases/              # Planned system design case studies
 ├── calculators/        # Planned capacity estimation calculators
 ├── assets/             # Static assets (favicon)
-├── tests/              # Automated smoke tests
+├── tests/              # Automated smoke and unit tests
 ├── docs/               # Architecture, roadmap, and contributor guides
 └── .github/            # Issue/PR templates, labels, and workflows
 ```
