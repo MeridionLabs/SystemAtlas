@@ -61,7 +61,7 @@ SystemAtlas/
 ├── cases/              # Planned system design case studies
 ├── calculators/        # Planned capacity estimation calculators
 ├── assets/             # Static assets (favicon)
-├── tests/              # Automated smoke tests
+├── tests/              # Automated smoke and unit tests
 ├── docs/               # Architecture, roadmap, and contributor guides
 └── .github/            # Issue/PR templates, labels, and workflows
 ```

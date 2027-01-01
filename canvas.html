@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Architecture Canvas — SystemAtlas</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/canvas.css" />
+  </head>
+  <body class="architecture-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-name">SystemAtlas</span>
+          <span class="brand-tagline">Architecture Canvas</span>
+        </div>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="./index.html">Home</a>
+          <button
+            id="theme-toggle"
+            class="btn btn-secondary theme-toggle"
+            type="button"
+            aria-label="Switch to dark theme"
+          >
+            Dark Theme
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="architecture-main" tabindex="-1">
+      <div class="container">
+        <h1 class="architecture-heading">Example Architecture</h1>
+        <p class="architecture-lead">
+          A client sends requests through a load balancer to application servers and a database.
+        </p>
+        <section class="architecture-shell" aria-label="Architecture canvas">
+          <div id="architecture-container"></div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="./src/canvas/demo.js"></script>
+  </body>
+</html>
