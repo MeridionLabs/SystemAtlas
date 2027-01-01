@@ -104,7 +104,6 @@ function initThemeToggle() {
       'aria-label',
       current === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
     );
-    toggleButton.setAttribute('aria-pressed', String(current === 'dark'));
   };
 
   updateLabel();
