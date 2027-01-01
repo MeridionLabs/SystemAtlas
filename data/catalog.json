@@ -10,5 +10,11 @@
     "title": "Caching Strategies",
     "description": "Learn how caches improve read performance and reduce database load.",
     "status": "coming-soon"
+  },
+  {
+    "id": "load-balancing",
+    "title": "Load Balancing",
+    "description": "See how traffic is distributed across servers to improve availability and performance.",
+    "status": "coming-soon"
   }
 ]
