@@ -70,6 +70,7 @@ SystemAtlas/
 
 - See [docs/roadmap.md](docs/roadmap.md) for the project roadmap.
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started with code, content, documentation, or design contributions.
+- Browse the [System Design Glossary](docs/glossary.md) for beginner-friendly definitions of common terms.
 
 ## License
 
