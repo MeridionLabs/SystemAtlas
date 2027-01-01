@@ -18,6 +18,9 @@ body {
   color: var(--text-primary);
   background-color: var(--bg-primary);
   -webkit-font-smoothing: antialiased;
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease;
 }
 
 h1,
@@ -68,6 +71,9 @@ a:hover {
   border-bottom: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
   padding: var(--space-4) 0;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .header-inner {
@@ -153,8 +159,59 @@ a:hover {
 }
 
 .theme-toggle {
-  padding: var(--space-2) var(--space-3);
-  font-size: var(--text-sm);
+  position: relative;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: var(--radius-pill);
+}
+
+.theme-icon {
+  position: absolute;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s ease;
+}
+
+.theme-icon-sun {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.theme-icon-moon {
+  opacity: 0;
+  transform: scale(0.75) rotate(-90deg);
+}
+
+:root[data-theme='dark'] .theme-icon-sun {
+  opacity: 0;
+  transform: scale(0.75) rotate(90deg);
+}
+
+:root[data-theme='dark'] .theme-icon-moon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .theme-icon-sun {
+    opacity: 0;
+    transform: scale(0.75) rotate(90deg);
+  }
+
+  :root:not([data-theme='light']) .theme-icon-moon {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
 }
 
 /* Sections */
@@ -213,6 +270,9 @@ a:hover {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .card-header {
@@ -243,6 +303,10 @@ a:hover {
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
   white-space: nowrap;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
 
 /* Architecture Flow */
@@ -260,6 +324,9 @@ a:hover {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: var(--space-4);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .flow-step-label {
@@ -288,6 +355,10 @@ a:hover {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   color: var(--text-muted);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
 
 /* Footer */
@@ -296,6 +367,9 @@ a:hover {
   background-color: var(--bg-surface);
   padding: var(--space-8) 0;
   margin-top: var(--space-12);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .footer-inner {
@@ -321,5 +395,24 @@ a:hover {
   .header-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .site-nav {
+    width: 100%;
+    gap: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .site-header,
+  .site-footer,
+  .btn,
+  .theme-icon,
+  .card,
+  .badge,
+  .flow-step,
+  .status-message {
+    transition: none;
   }
 }
