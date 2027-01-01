@@ -39,7 +39,7 @@ Other useful commands:
 npm run lint          # Run ESLint on src/ and tests/
 npm run format        # Format files with Prettier
 npm run format:check  # Check formatting without modifying files
-npm test              # Run Node.js smoke tests
+npm test              # Run all Node.js tests
 ```
 
 ## Technology Stack
