@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "components": [
+    {
+      "id": "client",
+      "type": "client",
+      "latencyMs": 0,
+      "capacityRps": 10000
+    },
+    {
+      "id": "load-balancer",
+      "type": "load-balancer",
+      "latencyMs": 2,
+      "capacityRps": 5000
+    },
+    {
+      "id": "app-1",
+      "type": "server",
+      "latencyMs": 20,
+      "capacityRps": 500
+    },
+    {
+      "id": "app-2",
+      "type": "server",
+      "latencyMs": 20,
+      "capacityRps": 500
+    },
+    {
+      "id": "cache",
+      "type": "cache",
+      "latencyMs": 1,
+      "capacityRps": 20000
+    },
+    {
+      "id": "database",
+      "type": "database",
+      "latencyMs": 10,
+      "capacityRps": 1000
+    }
+  ],
+  "connections": [
+    {
+      "from": "client",
+      "to": "load-balancer"
+    },
+    {
+      "from": "load-balancer",
+      "to": "app-1"
+    },
+    {
+      "from": "load-balancer",
+      "to": "app-2"
+    },
+    {
+      "from": "app-1",
+      "to": "cache"
+    },
+    {
+      "from": "app-1",
+      "to": "database"
+    },
+    {
+      "from": "app-2",
+      "to": "cache"
+    },
+    {
+      "from": "app-2",
+      "to": "database"
+    }
+  ]
+}
