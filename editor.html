@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Architecture Editor — SystemAtlas</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/canvas.css" />
+    <link rel="stylesheet" href="./styles/editor.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-name">SystemAtlas</span>
+          <span class="brand-tagline">Architecture Editor</span>
+        </div>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="./index.html">Home</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="architecture-main" tabindex="-1">
+      <div class="container">
+        <h1 class="architecture-heading">Create Your Own Design</h1>
+        <p class="architecture-lead">
+          Add components, connect them, and see right away whether your design has mistakes.
+        </p>
+
+        <div class="editor-toolbar">
+          <button id="undo" class="btn btn-secondary" type="button">Undo</button>
+          <button id="redo" class="btn btn-secondary" type="button">Redo</button>
+          <p id="message" class="editor-message" role="status"></p>
+        </div>
+
+        <div class="editor-columns">
+          <div class="editor-column">
+            <form
+              id="component-form"
+              class="card editor-form"
+              aria-labelledby="component-form-heading"
+              autocomplete="off"
+              novalidate
+            >
+              <h2 id="component-form-heading" class="card-title">Add a component</h2>
+              <div>
+                <label for="component-name">Name</label>
+                <input
+                  id="component-name"
+                  type="text"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  aria-describedby="component-name-hint"
+                />
+                <p id="component-name-hint" class="editor-hint">
+                  Lowercase letters, numbers and single hyphens, such as app-1
+                </p>
+              </div>
+              <div>
+                <label for="component-type">Type</label>
+                <select id="component-type"></select>
+              </div>
+              <div>
+                <label for="component-latency">Latency (ms)</label>
+                <input id="component-latency" type="number" min="0" step="any" />
+              </div>
+              <div>
+                <label for="component-capacity">Capacity (requests per second)</label>
+                <input id="component-capacity" type="number" min="0" step="any" />
+              </div>
+              <button class="btn btn-primary" type="submit">Add component</button>
+            </form>
+
+            <form
+              id="connection-form"
+              class="card editor-form"
+              aria-labelledby="connection-form-heading"
+              autocomplete="off"
+              novalidate
+            >
+              <h2 id="connection-form-heading" class="card-title">Add a connection</h2>
+              <div>
+                <label for="connection-from">From</label>
+                <select id="connection-from"></select>
+              </div>
+              <div>
+                <label for="connection-to">To</label>
+                <select id="connection-to"></select>
+              </div>
+              <button class="btn btn-primary" type="submit">Add connection</button>
+            </form>
+          </div>
+
+          <div class="editor-column">
+            <section class="card">
+              <h2 id="diagram-heading" class="card-title">Diagram</h2>
+              <div
+                id="diagram"
+                class="editor-diagram"
+                role="region"
+                aria-labelledby="diagram-heading"
+                tabindex="0"
+              ></div>
+            </section>
+
+            <section class="card">
+              <h2 class="card-title">Design check</h2>
+              <ul id="design-check" class="editor-list" role="list"></ul>
+            </section>
+
+            <section class="card">
+              <h2 id="components-heading" class="card-title" tabindex="-1">Components</h2>
+              <ul id="components" class="editor-list" role="list"></ul>
+            </section>
+
+            <section class="card">
+              <h2 id="connections-heading" class="card-title" tabindex="-1">Connections</h2>
+              <ul id="connections" class="editor-list" role="list"></ul>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="./src/canvas/editor.js"></script>
+  </body>
+</html>
