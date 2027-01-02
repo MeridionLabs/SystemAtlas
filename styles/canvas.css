@@ -68,6 +68,40 @@
   padding: var(--space-4);
 }
 
+.architecture-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.architecture-controls .btn {
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+}
+
+.architecture-controls .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.architecture-help {
+  margin-bottom: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+/* One finger moves the diagram only after zooming in. Before that, it scrolls the page. */
+.architecture-view.is-zoomed {
+  cursor: grab;
+  touch-action: pinch-zoom;
+  user-select: none;
+}
+
+.architecture-view.is-dragging {
+  cursor: grabbing;
+}
+
 .architecture-svg {
   display: block;
   width: 100%;

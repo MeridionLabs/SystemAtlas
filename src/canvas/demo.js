@@ -1,4 +1,5 @@
 import { initFailureControls } from './failure-controls.js';
+import { enablePanZoom } from './pan-zoom.js';
 import { renderArchitecture } from './render-architecture.js';
 import { architectureToText } from './architecture-file.js';
 function initDownloadButton() {
@@ -126,5 +127,10 @@ document.addEventListener('DOMContentLoaded', () => {
       renderLayout();
     }
   );
+  enablePanZoom(container, {
+    zoomIn: document.getElementById('zoom-in'),
+    zoomOut: document.getElementById('zoom-out'),
+    reset: document.getElementById('zoom-reset'),
+  });
   compactLayout.addEventListener('change', renderLayout);
 });
