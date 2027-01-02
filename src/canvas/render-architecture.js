@@ -4,6 +4,10 @@ export const BOX_HEIGHT = 60;
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 const PADDING = 20;
 
+export function shortenName(name) {
+  return name.length <= 13 ? name : `${name.slice(0, 11)}…`;
+}
+
 export function getConnectionLine(fromPosition, toPosition) {
   const fromCentre = {
     x: fromPosition.x + BOX_WIDTH / 2,
@@ -100,7 +104,16 @@ function calculateViewBox(architecture, positions) {
   return `${x} ${y} ${width} ${height}`;
 }
 
-export function renderArchitecture(container, architecture, positions) {
+export function renderArchitecture(
+  container,
+  architecture,
+  positions,
+  { failed = [], unreachable = [] } = {}
+) {
+  const failedIds = new Set(failed);
+  const unreachableIds = new Set(unreachable);
+  const isUnavailable = (id) => failedIds.has(id) || unreachableIds.has(id);
+
   const svg = createSvgElement('svg', {
     class: 'architecture-svg',
     viewBox: calculateViewBox(architecture, positions),
@@ -122,7 +135,10 @@ export function renderArchitecture(container, architecture, positions) {
       y1: line.y1,
       x2: line.x2,
       y2: line.y2,
-      class: 'architecture-connection',
+      class:
+        isUnavailable(connection.from) || isUnavailable(connection.to)
+          ? 'architecture-connection architecture-connection-unavailable'
+          : 'architecture-connection',
       'marker-end': 'url(#architecture-arrowhead)',
     });
     svg.appendChild(lineElement);
@@ -131,6 +147,12 @@ export function renderArchitecture(container, architecture, positions) {
   for (const component of architecture.components) {
     const position = positions[component.id];
     if (!position) continue;
+
+    const state = failedIds.has(component.id)
+      ? 'failed'
+      : unreachableIds.has(component.id)
+        ? 'unreachable'
+        : 'working';
 
     const group = createSvgElement('g', {
       class: 'architecture-component',
@@ -142,7 +164,8 @@ export function renderArchitecture(container, architecture, positions) {
       width: BOX_WIDTH,
       height: BOX_HEIGHT,
       rx: 8,
-      class: 'architecture-box',
+      class:
+        state === 'working' ? 'architecture-box' : `architecture-box architecture-box-${state}`,
     });
     const idText = createSvgElement('text', {
       x: position.x + BOX_WIDTH / 2,
@@ -150,7 +173,7 @@ export function renderArchitecture(container, architecture, positions) {
       class: 'architecture-id',
       'text-anchor': 'middle',
     });
-    idText.textContent = component.id;
+    idText.textContent = shortenName(component.id);
 
     const typeText = createSvgElement('text', {
       x: position.x + BOX_WIDTH / 2,
@@ -158,8 +181,13 @@ export function renderArchitecture(container, architecture, positions) {
       class: 'architecture-type',
       'text-anchor': 'middle',
     });
-    typeText.textContent = component.type;
+    typeText.textContent =
+      state === 'failed' ? 'Failed' : state === 'unreachable' ? 'Not reachable' : component.type;
 
+    const title = createSvgElement('title');
+    title.textContent = component.id;
+
+    group.appendChild(title);
     group.appendChild(box);
     group.appendChild(idText);
     group.appendChild(typeText);
