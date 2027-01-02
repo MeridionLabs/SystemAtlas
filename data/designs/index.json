@@ -1,0 +1,17 @@
+[
+  {
+    "id": "simple-website",
+    "title": "Simple Website",
+    "description": "See how a single app and database form a small system. Any component failure stops requests from reaching what follows."
+  },
+  {
+    "id": "cached-website",
+    "title": "Cached Website",
+    "description": "Explore how a load balancer shares requests between two apps. Compare the paths through a cache and a database."
+  },
+  {
+    "id": "high-availability",
+    "title": "High Availability",
+    "description": "Explore redundant load balancers, apps, and databases. Fail one component to see how another path keeps the system reachable."
+  }
+]
