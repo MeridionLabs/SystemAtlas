@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Capacity Calculators — SystemAtlas</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/calculators.css" />
+  </head>
+  <body class="calculators-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-name">SystemAtlas</span>
+          <span class="brand-tagline">Capacity Calculators</span>
+        </div>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="./index.html">Home</a>
+          <button
+            id="theme-toggle"
+            class="btn btn-secondary theme-toggle"
+            type="button"
+            aria-label="Switch to dark theme"
+          >
+            <svg
+              class="theme-icon theme-icon-sun"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+              />
+            </svg>
+            <svg
+              class="theme-icon theme-icon-moon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="calculators-main" tabindex="-1">
+      <div class="container">
+        <h1 class="calculators-heading">Capacity Calculators</h1>
+        <p class="calculators-lead">
+          Back-of-the-envelope estimators for system design planning. Enter your expected traffic to
+          compute average and peak throughput.
+        </p>
+
+        <section class="calculator-card" aria-labelledby="request-rate-heading">
+          <h2 id="request-rate-heading" class="calculator-title">Requests per Second</h2>
+          <p class="calculator-description">
+            Estimate average and peak requests per second from daily active users, daily requests
+            per user, and a peak-to-average multiplier.
+          </p>
+
+          <form id="request-rate-form" class="calculator-form">
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="daily-active-users">Daily active users</label>
+                <input
+                  id="daily-active-users"
+                  class="form-input"
+                  name="dailyActiveUsers"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  step="any"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="requests-per-user-per-day"
+                  >Requests per user per day</label
+                >
+                <input
+                  id="requests-per-user-per-day"
+                  class="form-input"
+                  name="requestsPerUserPerDay"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  step="any"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="peak-multiplier">Peak multiplier</label>
+                <input
+                  id="peak-multiplier"
+                  class="form-input"
+                  name="peakMultiplier"
+                  type="number"
+                  inputmode="decimal"
+                  min="1"
+                  step="any"
+                  value="2"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary calculator-submit" type="submit">Calculate</button>
+            </div>
+          </form>
+
+          <div id="request-rate-result" class="calculator-result" role="status" aria-live="polite">
+            <p class="result-placeholder">
+              Enter traffic values above and select Calculate to see average and peak RPS.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="./src/ui/calculators-page.js"></script>
+  </body>
+</html>

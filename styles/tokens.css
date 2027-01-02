@@ -1,12 +1,13 @@
 :root {
   /* Light theme palette */
+  color-scheme: light;
   --bg-primary: #f8faf9;
   --bg-surface: #ffffff;
   --bg-elevated: #eef3f1;
   --text-primary: #172a27;
   --text-muted: #4b5d5a;
-  --accent: #d97706;
-  --accent-hover: #b45309;
+  --accent: #b45309;
+  --accent-hover: #92400e;
   --accent-contrast: #ffffff;
   --border-subtle: #d4dfdc;
 
@@ -42,6 +43,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
+    color-scheme: dark;
     --bg-primary: #111c1a;
     --bg-surface: #172a27;
     --bg-elevated: #1f3632;
@@ -55,6 +57,7 @@
 }
 
 :root[data-theme='dark'] {
+  color-scheme: dark;
   --bg-primary: #111c1a;
   --bg-surface: #172a27;
   --bg-elevated: #1f3632;
