@@ -64,6 +64,12 @@ async function loadCatalog() {
   const container = document.getElementById('labs-container');
   if (!container) return;
 
+  container.innerHTML = '';
+  const loadingMessage = document.createElement('p');
+  loadingMessage.className = 'status-message';
+  loadingMessage.textContent = 'Loading learning labs...';
+  container.appendChild(loadingMessage);
+
   try {
     const response = await fetch(CATALOG_URL);
     if (!response.ok) {
