@@ -2,6 +2,8 @@ import { initFailureControls } from './failure-controls.js';
 import { enablePanZoom } from './pan-zoom.js';
 import { renderArchitecture } from './render-architecture.js';
 import { architectureToText } from './architecture-file.js';
+import { initThemeToggle } from '../ui/theme-toggle.js';
+
 function initDownloadButton() {
   const downloadButton = document.getElementById('download-design');
   if (!downloadButton) return;
@@ -55,55 +57,6 @@ const mobilePositions = {
   'app-2': { x: 180, y: 200 },
   database: { x: 90, y: 300 },
 };
-
-function readSavedTheme() {
-  try {
-    const savedTheme = localStorage.getItem('systematlas-theme');
-    if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
-  } catch (error) {
-    console.warn('Unable to read the saved theme:', error);
-  }
-  return null;
-}
-
-function saveTheme(theme) {
-  try {
-    localStorage.setItem('systematlas-theme', theme);
-  } catch (error) {
-    console.warn('Unable to save the selected theme:', error);
-  }
-}
-
-function initThemeToggle() {
-  const toggleButton = document.getElementById('theme-toggle');
-  if (!toggleButton) return;
-
-  const root = document.documentElement;
-  const savedTheme = readSavedTheme();
-  if (savedTheme) root.setAttribute('data-theme', savedTheme);
-
-  const updateLabel = () => {
-    const current =
-      root.getAttribute('data-theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    toggleButton.textContent = current === 'dark' ? 'Light Theme' : 'Dark Theme';
-    toggleButton.setAttribute(
-      'aria-label',
-      current === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
-    );
-  };
-
-  updateLabel();
-  toggleButton.addEventListener('click', () => {
-    const current =
-      root.getAttribute('data-theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    const next = current === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    saveTheme(next);
-    updateLabel();
-  });
-}
 
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
