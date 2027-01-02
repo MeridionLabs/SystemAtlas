@@ -36,7 +36,7 @@ npm start
 Other useful commands:
 
 ```bash
-npm run lint          # Run ESLint on src/ and tests/
+npm run lint          # Run ESLint on src/, tests/ and calculators/
 npm run format        # Format files with Prettier
 npm run format:check  # Check formatting without modifying files
 npm test              # Run all Node.js tests

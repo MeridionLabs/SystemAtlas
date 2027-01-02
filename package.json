@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "http-server . -p 4173 -c-1",
-    "lint": "eslint src tests",
+    "lint": "eslint src tests calculators",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "node --test"
