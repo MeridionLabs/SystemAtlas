@@ -139,13 +139,22 @@ Use [Conventional Commits](https://www.conventionalcommits.org/):
 
 ## Formatting, Linting, and Testing
 
-Run these checks before opening a pull request. CI runs the same three on every pull request.
+Run these checks before opening a pull request. CI runs the same checks on every pull request.
 
 ```bash
 npm run lint
 npm run format:check
 npm test
 ```
+
+To run the Playwright browser tests (Chromium only), install the browser once and then run `test:browser`:
+
+```bash
+npx playwright install chromium
+npm run test:browser
+```
+
+`npm test` runs only the Node.js unit and smoke tests; browser tests in `e2e/` run separately via `npm run test:browser` and in a dedicated CI job.
 
 If `format:check` fails, run `npm run format` to fix the formatting, then commit the result.
 
