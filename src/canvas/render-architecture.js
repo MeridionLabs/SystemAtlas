@@ -4,6 +4,10 @@ export const BOX_HEIGHT = 60;
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 const PADDING = 20;
 
+export function shortenName(name) {
+  return name.length <= 13 ? name : `${name.slice(0, 11)}…`;
+}
+
 export function getConnectionLine(fromPosition, toPosition) {
   const fromCentre = {
     x: fromPosition.x + BOX_WIDTH / 2,
@@ -150,7 +154,7 @@ export function renderArchitecture(container, architecture, positions) {
       class: 'architecture-id',
       'text-anchor': 'middle',
     });
-    idText.textContent = component.id;
+    idText.textContent = shortenName(component.id);
 
     const typeText = createSvgElement('text', {
       x: position.x + BOX_WIDTH / 2,
@@ -160,6 +164,10 @@ export function renderArchitecture(container, architecture, positions) {
     });
     typeText.textContent = component.type;
 
+    const title = createSvgElement('title');
+    title.textContent = component.id;
+
+    group.appendChild(title);
     group.appendChild(box);
     group.appendChild(idText);
     group.appendChild(typeText);

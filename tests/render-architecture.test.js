@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { getConnectionLine } from '../src/canvas/render-architecture.js';
+import { getConnectionLine, shortenName } from '../src/canvas/render-architecture.js';
 
 test('returns horizontal edge intersections', () => {
   assert.deepEqual(getConnectionLine({ x: 0, y: 0 }, { x: 220, y: 0 }), {
@@ -37,4 +37,17 @@ test('returns the shared centre for identical positions', () => {
     x2: 170,
     y2: 80,
   });
+});
+
+test('preserves short component names', () => {
+  assert.equal(shortenName('app-1'), 'app-1');
+});
+
+test('preserves exactly 13 characters', () => {
+  assert.equal(shortenName('load-balancer'), 'load-balancer');
+});
+
+test('shortens long component names', () => {
+  assert.equal(shortenName('payment-database'), 'payment-dat…');
+  assert.equal(shortenName('notification-service'), 'notificatio…');
 });
