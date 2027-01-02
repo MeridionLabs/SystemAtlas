@@ -3,6 +3,7 @@
 This directory will contain the core simulation engine for SystemAtlas: request flow modeling, queue/latency calculations, bottleneck detection, and failure injection.
 
 - `queue.js`: `calculateQueue()` returns how busy a group of servers is and how long requests wait, on average.
+- `simulate-traffic.js`: `simulateTraffic()` returns what every component receives, handles and drops at a given load, the most requests per second the design can take, and the component that reaches its limit first.
 
 **Future contributions:** Pure ES modules for simulation ticks, component behaviour models, and unit tests in `tests/`.
 
