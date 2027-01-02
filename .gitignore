@@ -7,4 +7,6 @@ Thumbs.db
 coverage/
 dist/
 tmp/
+test-results/
+playwright-report/
 
