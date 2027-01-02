@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "components": [
+    {
+      "id": "client",
+      "type": "client",
+      "latencyMs": 0,
+      "capacityRps": 10000
+    },
+    {
+      "id": "app-1",
+      "type": "server",
+      "latencyMs": 20,
+      "capacityRps": 500
+    },
+    {
+      "id": "database",
+      "type": "database",
+      "latencyMs": 10,
+      "capacityRps": 1000
+    }
+  ],
+  "connections": [
+    {
+      "from": "client",
+      "to": "app-1"
+    },
+    {
+      "from": "app-1",
+      "to": "database"
+    }
+  ]
+}
