@@ -72,6 +72,9 @@
 .architecture-arrowhead {
   fill: var(--accent);
 }
+.download-design {
+  margin-top: var(--space-4);
+}
 
 @media (max-width: 640px) {
   .architecture-main {

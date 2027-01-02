@@ -1,5 +1,25 @@
 import { renderArchitecture } from './render-architecture.js';
+import { architectureToText } from './architecture-file.js';
+function initDownloadButton() {
+  const downloadButton = document.getElementById('download-design');
+  if (!downloadButton) return;
 
+  downloadButton.addEventListener('click', () => {
+    const fileText = architectureToText(architecture);
+    const blob = new Blob([fileText], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'architecture.json';
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+}
 const architecture = {
   components: [
     { id: 'client', type: 'client', latencyMs: 0, capacityRps: 10000 },
@@ -85,6 +105,7 @@ function initThemeToggle() {
 
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
+  initDownloadButton();
   const container = document.getElementById('architecture-container');
   if (!container) return;
 
