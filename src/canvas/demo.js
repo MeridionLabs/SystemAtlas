@@ -1,3 +1,4 @@
+import { initFailureControls } from './failure-controls.js';
 import { renderArchitecture } from './render-architecture.js';
 import { architectureToText } from './architecture-file.js';
 function initDownloadButton() {
@@ -110,11 +111,20 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!container) return;
 
   const compactLayout = window.matchMedia('(max-width: 640px)');
+  let failureState;
   const renderLayout = () => {
     const positions = compactLayout.matches ? mobilePositions : desktopPositions;
-    renderArchitecture(container, architecture, positions);
+    renderArchitecture(container, architecture, positions, failureState);
   };
 
-  renderLayout();
+  initFailureControls(
+    document.getElementById('failure-controls'),
+    document.getElementById('failure-status'),
+    architecture,
+    (state) => {
+      failureState = state;
+      renderLayout();
+    }
+  );
   compactLayout.addEventListener('change', renderLayout);
 });

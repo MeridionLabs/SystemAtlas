@@ -21,6 +21,43 @@
   color: var(--text-muted);
 }
 
+.failure-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  min-width: 0;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.failure-controls legend {
+  padding: 0 var(--space-2);
+  font-weight: 600;
+}
+
+.failure-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+.failure-controls input {
+  accent-color: var(--accent);
+}
+
+.failure-controls input:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+.failure-status {
+  margin: 0 0 var(--space-4);
+  overflow-wrap: anywhere;
+}
+
 .architecture-shell {
   width: 100%;
   max-width: 100%;
@@ -46,6 +83,14 @@
   stroke-width: 2;
 }
 
+.architecture-box-failed {
+  stroke-width: 4;
+}
+
+.architecture-box-unreachable {
+  stroke-dasharray: 6 4;
+}
+
 .architecture-id,
 .architecture-type {
   fill: var(--text-primary);
@@ -67,6 +112,10 @@
   stroke: var(--accent);
   stroke-width: 3;
   stroke-linecap: round;
+}
+
+.architecture-connection-unavailable {
+  stroke-dasharray: 6 4;
 }
 
 .architecture-arrowhead {
