@@ -1,3 +1,4 @@
+import { enablePanZoom } from './pan-zoom.js';
 import { renderArchitecture } from './render-architecture.js';
 
 const architecture = {
@@ -95,5 +96,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   renderLayout();
+  enablePanZoom(container, {
+    zoomIn: document.getElementById('zoom-in'),
+    zoomOut: document.getElementById('zoom-out'),
+    reset: document.getElementById('zoom-reset'),
+  });
   compactLayout.addEventListener('change', renderLayout);
 });
